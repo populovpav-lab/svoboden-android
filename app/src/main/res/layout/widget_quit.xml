@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="14dp" android:background="#142720">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="🌿 СВОБОДЕН" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="15sp" />
+        <TextView android:id="@+id/widgetStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Без сигарет" android:textColor="#9BE0B5" android:textSize="11sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/widgetTimer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="0д 00:00:00" android:textColor="#73D6A0" android:textStyle="bold" android:textSize="26sp" android:paddingTop="5dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/widgetSaved" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="0 ₽ сэкономлено" android:textColor="#D7E8DE" android:textSize="12sp" />
+        <TextView android:id="@+id/widgetNotSmoked" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 не выкурено" android:textColor="#D7E8DE" android:textSize="12sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/widgetSos" android:layout_width="match_parent" android:layout_height="32dp" android:layout_marginTop="7dp" android:gravity="center" android:background="#28533D" android:text="🆘 ОТКРЫТЬ SOS" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="12sp" />
+</LinearLayout>
