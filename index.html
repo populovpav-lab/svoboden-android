@@ -11,7 +11,7 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="description" content="СВОБОДЕН 3.0 — личный трекер отказа от курения, тяги, восстановления и экономии">
-<title>СВОБОДЕН 3.0</title>
+<title>СВОБОДЕН 3.5</title>
 <style>
 :root{--bg:#0b1712;--panel:#142720;--panel2:#1b342b;--line:#29483b;--text:#eef7f1;--muted:#a9beb2;--green:#73d6a0;--gold:#f2ca75;--red:#f18d83;--blue:#8dc9e8}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#10251d,#0b1713 48%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -53,7 +53,7 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
 <div class="top"><div class="brand">🌿 <span>СВОБОДЕН</span></div><div class="pill">ВЕРСИЯ 3.0.1</div></div>
 <h1>Каждый час — твоя победа.</h1><p class="sub">Считай не то, от чего отказался, а то, что возвращаешь себе.</p>
 <div class="tabs">
- <button class="tab active" data-tab="home">Главная</button><button class="tab" data-tab="health">Организм</button><button class="tab" data-tab="money">Финансы</button><button class="tab" data-tab="diary">Дневник</button><button class="tab" data-tab="nrt">Никоретте</button><button class="tab" data-tab="achievements">Награды</button><button class="tab" data-tab="settings">Настройки</button>
+ <button class="tab active" data-tab="home">Главная</button><button class="tab" data-tab="health">Организм</button><button class="tab" data-tab="money">Финансы</button><button class="tab" data-tab="diary">Дневник</button><button class="tab" data-tab="nrt">Никоретте</button><button class="tab" data-tab="achievements">Награды</button><button class="tab" data-tab="sos">SOS 2.0</button><button class="tab" data-tab="settings">Настройки</button>
 </div>
 <section id="tab-home">
  <div class="hero"><div class="eyebrow">Время без сигарет</div><div class="timer" id="timer">—</div><div class="timer-label">дни · часы · минуты · секунды</div><div class="since" id="sinceText"></div></div>
@@ -71,6 +71,33 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
  <section class="section"><div class="section-head"><h2>✨ Твои награды</h2><span class="small" id="achievementCount">0 открыто</span></div><div class="badgegrid" id="achievementPreview"></div></section>
  <section class="section"><div class="sos"><h3>🆘 Хочется закурить?</h3><p>Пережди волну тяги. Сменить обстановку, выпить воды, пройтись или сделать несколько спокойных выдохов — уже полезный шаг.</p><button class="btn full" id="sosBtn">Запустить 5 минут</button><div id="sosTimer" class="small" style="margin-top:9px"></div></div></section>
  <section class="section"><h2>💬 Напоминание дня</h2><div class="quote"><small>ОДНА ИЗ 65 МЫСЛЕЙ ДЛЯ ТЕБЯ</small><span id="quote">Ты не лишаешь себя сигарет. Ты возвращаешь себе время, деньги и свободу выбора.</span><div style="margin-top:11px"><button class="btn secondary" id="newQuote">Другая мысль</button></div></div></section>
+</section>
+<section id="tab-sos" class="hidden">
+ <h2>🆘 SOS 2.0 — пережить волну тяги</h2>
+ <p class="sub">Выбери короткую практику. Дыши комфортно, без задержек и усилий. Остановись, если появится головокружение или дискомфорт.</p>
+ <div class="card" style="text-align:center">
+  <div class="small" id="sosModeLabel">Дыхание: спокойный вдох и более длинный выдох</div>
+  <div id="sosBreathVisual" style="width:180px;height:180px;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:radial-gradient(circle,#285b68,#172943 70%);border:2px solid #63e6be;box-shadow:0 0 35px #63e6be22;transition:transform 1s ease">
+   <div><div id="sosPhase" style="font-size:22px;font-weight:800">Готов?</div><div id="sosCountdown" class="small">Выбери практику ниже</div></div>
+  </div>
+  <div class="metric" id="sosClock">02:00</div>
+  <div class="progress"><i id="sosProgress"></i></div>
+  <div class="row"><button class="btn full" id="sosStartBreath">Дыхание · 2 минуты</button><button class="btn secondary full" id="sosStartPause">Пауза · 5 минут</button></div>
+  <button class="btn secondary full" id="sosStop" style="margin-top:8px" disabled>Завершить практику</button>
+ </div>
+ <div class="section"><h2>Что можно сделать сейчас</h2><div class="card">
+  <div class="log"><span>💧 Выпей стакан воды</span><span class="small">Медленно, небольшими глотками</span></div>
+  <div class="log"><span>🚶 Смена обстановки</span><span class="small">Выйди на короткую прогулку</span></div>
+  <div class="log"><span>🧊 Переключи ощущения</span><span class="small">Умойся прохладной водой</span></div>
+  <div class="log"><span>📞 Свяжись с близким</span><span class="small">Напиши или позвони тому, кто поддержит</span></div>
+ </div></div>
+ <div class="section"><h2>Как ты сейчас?</h2><div class="card">
+  <div class="field"><label for="sosRating">Интенсивность тяги после практики (0–10)</label><input id="sosRating" type="number" min="0" max="10" value="3"></div>
+  <div class="field"><label for="sosNote">Что помогло или что происходило? (необязательно)</label><textarea id="sosNote" placeholder="Например: вышел пройтись, выпил воды..."></textarea></div>
+  <button class="btn full" id="sosSaveNote">Сохранить отметку</button>
+  <div class="notice">Отметка сохраняется в истории SOS на этом устройстве. Это инструмент самонаблюдения, а не медицинская помощь.</div>
+ </div></div>
+ <div class="section"><h2>История SOS</h2><div class="card" id="sosHistory"><span class="small">Пока нет записей.</span></div></div>
 </section>
 <section id="tab-health" class="hidden">
  <h2>🫁 Карта восстановления организма</h2>
@@ -164,11 +191,11 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
   <p class="notice">Данные хранятся локально в браузере на этом устройстве. Экспортируй резервную копию перед очисткой браузера или переносом на другой телефон.</p>
  </div>
 </section>
-<div class="footer">«СВОБОДЕН» · личный трекер отказа от курения · версия 3.0.1</div>
+<div class="footer">«СВОБОДЕН» · личный трекер отказа от курения · версия 3.5 · SOS 2.0</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const defaults={cigs:13,packPrice:237,packSize:20,aidCost:2000,quitDate:'2026-12-11T20:00',goalName:'',goalCost:0,goalSaved:0,reason:'',expenses:[],cravings:[],nrtLogs:[],currency:'₽',reminderEnabled:false,reminderTime:'20:00'};
+const defaults={cigs:13,packPrice:237,packSize:20,aidCost:2000,quitDate:'2026-12-11T20:00',goalName:'',goalCost:0,goalSaved:0,reason:'',expenses:[],cravings:[],nrtLogs:[],sosSessions:[],currency:'₽',reminderEnabled:false,reminderTime:'20:00'};
 let data;
 try {
  const old=JSON.parse(localStorage.getItem('svoboden-v2')||'{}');
@@ -178,6 +205,7 @@ try {
  data.expenses=Array.isArray(data.expenses)?data.expenses.filter(x=>x&&typeof x==='object'):[];
  data.cravings=Array.isArray(data.cravings)?data.cravings.filter(x=>x&&typeof x==='object'):[];
  data.nrtLogs=Array.isArray(data.nrtLogs)?data.nrtLogs.filter(x=>x&&typeof x==='object'):[];
+ data.sosSessions=Array.isArray(data.sosSessions)?data.sosSessions.filter(x=>x&&typeof x==='object') : [];
  // В 3.0 при наличии записей журнала aidCost не участвовал в расчёте.
  // Для старых данных с журналом обнуляем базовую сумму, чтобы не задвоить расходы.
  if(data.expenses.length && !source.aidCostBaseMigrated){data.aidCost=0;}
@@ -286,7 +314,7 @@ function render(){
  $('purchaseIdeas').textContent=gc&&x.perDay>0?`При текущей экономии цель ${esc(data.goalName||'')} соответствует примерно ${Math.ceil(gc/x.perDay)} дням отказа от сигарет (без учёта расходов на средства отказа).`:'Можно поставить любую личную цель — от небольшого подарка себе до поездки.';
  $('expenseList').innerHTML=data.expenses.length?data.expenses.map((z,i)=>`<div class="log"><span>${esc(z.type)} · ${esc(z.date)}</span><b>${rub(+z.amount)}</b><button class="btn danger" style="padding:4px 8px" onclick="removeExpense(${i})">×</button></div>`).join(''):'<span class="small">Отдельных покупок пока нет. В расчёте используется стартовая оценка расходов.</span>';
  $('cravingCount').textContent=data.cravings.length+' записей';$('cravingList').innerHTML=data.cravings.length?[...data.cravings].reverse().map(z=>`<div class="log"><span><b>${esc(z.level)} тяга</b><br>${esc(z.trigger)} · ${esc(z.mood||'')} · ${esc(z.place||'')}<br><span class="small">${esc(z.help||'Что помогло не указано')} · ${esc(z.note||'')} · ${esc(z.date)}</span></span></div>`).join(''):'Пока записей нет. Добавь первую, когда заметишь тягу.';
- renderHealth(x.seconds);renderCalendar();renderNrt();renderAwards(x);renderFinance(x);renderCravingInsights();
+ renderHealth(x.seconds);renderCalendar();renderNrt();renderAwards(x);renderFinance(x);renderCravingInsights();renderSosHistory();
 }
 function renderHealth(sec){$('healthTimeline').innerHTML=health.map(z=>`<div class="health-item"><b>${z[0]} ${sec>=z[2]?'✓':''}</b><span>${z[1]}</span><div class="chip">${sec>=z[2]?'Ориентировочный срок достигнут':'Этап впереди'}</div></div>`).join('');}
 function renderNrt(){const a=data.nrtLogs||[];$('nrtCountLabel').textContent=a.length+' записей';$('nrtList').innerHTML=a.length?[...a].reverse().map(z=>`<div class="log"><span><b>${esc(z.type)}</b> · ${esc(z.count)} шт.<br><span class="small">${esc(z.strength||'Вариант не указан')} · ${esc(z.date)}</span></span></div>`).join(''):'Пока записей нет.';}
@@ -301,14 +329,23 @@ $('addExpense').onclick=()=>{let amount=Number($('expenseAmount').value);if(!amo
 $('addCraving').onclick=()=>{data.cravings.push({level:$('cravingLevel').value,trigger:$('cravingTrigger').value,mood:$('cravingMood').value,place:$('cravingPlace').value,help:$('cravingHelp').value,note:$('cravingNote').value,date:new Date().toLocaleString('ru-RU')});$('cravingHelp').value='';$('cravingNote').value='';persist();render();};
 $('addNrt').onclick=()=>{const count=Math.max(1,Math.min(100,Number($('nrtCount').value)||1));data.nrtLogs=data.nrtLogs||[];data.nrtLogs.push({type:$('nrtType').value,count,strength:$('nrtStrength').value.trim(),date:new Date().toLocaleString('ru-RU')});persist();$('nrtCount').value=1;render();};
 let lastQuoteIndex=-1;$('newQuote').onclick=()=>{let i=Math.floor(Math.random()*quotes.length);if(quotes.length>1&&i===lastQuoteIndex)i=(i+1)%quotes.length;lastQuoteIndex=i;$('quote').textContent=quotes[i];};
-let sosTimer=null,left=0;$('sosBtn').onclick=()=>{if(sosTimer)clearInterval(sosTimer);left=300;$('sosBtn').disabled=true;$('sosTimer').textContent='Сделай спокойный вдох и более длинный выдох. Выпей воды, отойди от привычного места.';sosTimer=setInterval(()=>{left--;$('sosTimer').textContent=`Осталось ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} · Эта волна пройдёт.`;if(left<=0){clearInterval(sosTimer);sosTimer=null;$('sosBtn').disabled=false;$('sosTimer').textContent='Пять минут позади. Ты справился с этой волной.';}},1000);};
+let sosRun=null,sosTick=null;
+function fmtClock(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+function startSos(mode){stopSos(false);const duration=mode==='breath'?120:300;const started=Date.now();sosRun={mode,startedAt:started,endsAt:started+duration*1000,duration,completed:false};$('sosStartBreath').disabled=true;$('sosStartPause').disabled=true;$('sosStop').disabled=false;$('sosModeLabel').textContent=mode==='breath'?'Дыхание: вдох 4 секунды · выдох 6 секунд':'Пауза: пять минут без спешки';tickSos();sosTick=setInterval(tickSos,250);}
+function tickSos(){if(!sosRun)return;const now=Date.now(),remaining=Math.max(0,Math.ceil((sosRun.endsAt-now)/1000)),elapsedSec=Math.min(sosRun.duration,sosRun.duration-remaining);$('sosClock').textContent=fmtClock(remaining);$('sosProgress').style.width=(elapsedSec/sosRun.duration*100)+'%';if(sosRun.mode==='breath'&&remaining>0){const phase=elapsedSec%10,inhale=phase<4;$('sosPhase').textContent=inhale?'Спокойный вдох':'Медленный выдох';$('sosCountdown').textContent=(inhale?4-phase:10-phase)+' сек.';$('sosBreathVisual').style.transform=inhale?'scale(1.12)':'scale(.88)';}else if(sosRun.mode==='pause'){$('sosPhase').textContent=remaining?'Сделай паузу':'Готово';$('sosCountdown').textContent='Можно сменить обстановку';}if(remaining<=0){stopSos(true);}}
+function stopSos(completed){if(sosTick){clearInterval(sosTick);sosTick=null;}if(sosRun){const endedAt=Date.now(),actual=Math.max(0,Math.min(sosRun.duration,Math.round((endedAt-sosRun.startedAt)/1000)));data.sosSessions=data.sosSessions||[];data.sosSessions.push({id:'sos-'+sosRun.startedAt+'-'+Math.random().toString(36).slice(2,7),mode:sosRun.mode,startedAt:sosRun.startedAt,endedAt,duration:actual,completed:!!completed,rating:null,note:''});persist();sosRun=null;renderSosHistory();}$('sosStartBreath').disabled=false;$('sosStartPause').disabled=false;$('sosStop').disabled=true;$('sosBreathVisual').style.transform='scale(1)';if(completed){$('sosPhase').textContent='Практика завершена';$('sosCountdown').textContent='Отметь, как ты себя чувствуешь';}else{$('sosPhase').textContent='Готов?';$('sosCountdown').textContent='Выбери практику ниже';}}
+function renderSosHistory(){const a=data.sosSessions||[];if(!$('sosHistory'))return;$('sosHistory').innerHTML=a.length?[...a].reverse().slice(0,20).map(z=>`<div class="log"><span><b>${z.mode==='breath'?'Дыхательная практика':'Пятиминутная пауза'}</b><br><span class="small">${new Date(z.startedAt).toLocaleString('ru-RU')} · ${z.completed?'Завершено':'Остановлено'}${z.rating!==null&&z.rating!==undefined?' · тяга: '+esc(z.rating)+'/10':''}</span>${z.note?'<br><span class="small">'+esc(z.note)+'</span>':''}</span></div>`).join(''):'<span class="small">Пока нет записей.</span>';}
+$('sosStartBreath').onclick=()=>startSos('breath');$('sosStartPause').onclick=()=>startSos('pause');$('sosStop').onclick=()=>stopSos(false);
+$('sosBtn').onclick=()=>{document.querySelector('[data-tab="sos"]').click();startSos('pause');};
+$('sosSaveNote').onclick=()=>{const a=data.sosSessions||[];if(!a.length){alert('Сначала запусти или заверши практику SOS.');return;}const last=a[a.length-1],rating=Math.max(0,Math.min(10,Number($('sosRating').value)||0));last.rating=rating;last.note=$('sosNote').value.trim();persist();renderSosHistory();$('sosNote').value='';alert('Отметка сохранена.');};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sosRun)tickSos();});
 $('enableNotifications').onclick=async()=>{if(!('Notification' in window)){$('notificationStatus').textContent='Этот браузер не поддерживает уведомления.';return;}try{const permission=await Notification.requestPermission();$('notificationStatus').textContent=permission==='granted'?'Уведомления разрешены. Включи ежедневное напоминание и сохрани настройки.': 'Разрешение не предоставлено. Его можно изменить в настройках сайта браузера.';}catch{$('notificationStatus').textContent='Не удалось запросить разрешение на уведомления.';}};
 function scheduleReminderCheck(){if(!data.reminderEnabled||!('Notification' in window)||Notification.permission!=='granted')return;const now=new Date(),parts=(data.reminderTime||'20:00').split(':').map(Number),hh=parts[0],mm=parts[1],day=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'),key='svoboden-reminder-day';if(!Number.isInteger(hh)||!Number.isInteger(mm))return;const due=now.getHours()*60+now.getMinutes()>=hh*60+mm;if(due&&localStorage.getItem(key)!==day){try{new Notification('СВОБОДЕН · ты справляешься',{body:'Проверь свой прогресс и отметь, как прошёл день.',icon:'./icon-192.png'});localStorage.setItem(key,day);}catch(e){console.warn('Notification:',e);}}}
 setInterval(scheduleReminderCheck,30000);scheduleReminderCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleReminderCheck();});window.addEventListener('focus',scheduleReminderCheck);
 $('export').onclick=()=>{readInputs();let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='svoboden-backup.json';a.click();URL.revokeObjectURL(u);};
-$('import').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('bad format');const candidate={...defaults,...parsed};if(!validQuitDate(candidate.quitDate))throw new Error('bad date');for(const k of ['expenses','cravings','nrtLogs'])if(!Array.isArray(candidate[k]))candidate[k]=[];candidate.expenses=candidate.expenses.filter(x=>x&&typeof x==='object'&&Number.isFinite(+x.amount)&&+x.amount>=0);candidate.cravings=candidate.cravings.filter(x=>x&&typeof x==='object');candidate.nrtLogs=candidate.nrtLogs.filter(x=>x&&typeof x==='object');data=candidate;persist();fillInputs();render();alert('Резервная копия восстановлена.');}catch{alert('Файл не прошёл проверку. Проверь формат, дату и целостность резервной копии. Текущие данные не изменены.');}finally{$('fileInput').value='';}};r.readAsText(f);};
+$('import').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('bad format');const candidate={...defaults,...parsed};if(!validQuitDate(candidate.quitDate))throw new Error('bad date');for(const k of ['expenses','cravings','nrtLogs','sosSessions'])if(!Array.isArray(candidate[k]))candidate[k]=[];candidate.expenses=candidate.expenses.filter(x=>x&&typeof x==='object'&&Number.isFinite(+x.amount)&&+x.amount>=0);candidate.cravings=candidate.cravings.filter(x=>x&&typeof x==='object');candidate.nrtLogs=candidate.nrtLogs.filter(x=>x&&typeof x==='object');data=candidate;persist();fillInputs();render();alert('Резервная копия восстановлена.');}catch{alert('Файл не прошёл проверку. Проверь формат, дату и целостность резервной копии. Текущие данные не изменены.');}finally{$('fileInput').value='';}};r.readAsText(f);};
 $('reset').onclick=()=>{if(confirm('Удалить все данные приложения? Сначала экспортируй резервную копию, если хочешь сохранить её.')){data={...defaults};persist();fillInputs();render();}};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['home','health','money','diary','nrt','achievements','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['home','health','money','diary','nrt','achievements','sos','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));});
 fillInputs();$('quote').textContent=quotes[Math.floor(Math.random()*quotes.length)];render();setInterval(render,1000);
 
 if ('serviceWorker' in navigator) {
