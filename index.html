@@ -28,7 +28,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}input,selec
 .sos{background:linear-gradient(135deg,#57332d,#38231f);border:1px solid #895248;border-radius:18px;padding:16px}.sos h3{margin:0 0 5px}.sos p{color:#f0c7bf;font-size:13px;margin:0 0 12px}
 .notice{color:var(--muted);font-size:11px;margin-top:9px}.health-item{padding:10px 0;border-bottom:1px solid var(--line)}.health-item b{display:block}.health-item span{font-size:12px;color:var(--muted)}
 .hidden{display:none!important}.footer{text-align:center;color:#789185;font-size:11px;margin-top:24px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 9px;margin:0 0 10px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:20px;padding:8px 12px;font-weight:700;font-size:12px}.tab.active{background:#28533d;color:#eafff0;border-color:#4b8662}
-.month{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border-radius:9px;background:#1a3027;display:grid;place-items:center;font-size:12px;color:var(--muted);position:relative}.day.head{background:transparent;font-size:10px}.day.past{background:#28533d;color:#eafff0}.day.today{outline:2px solid var(--gold)}.day.future{opacity:.35}
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border-radius:9px;background:#1a3027;display:grid;place-items:center;font-size:12px;color:var(--muted);position:relative}.day.head{background:transparent;font-size:10px}.day.past{background:#28533d;color:#eafff0}.day.today{outline:2px solid var(--gold)}.day.beforeQuit{background:#202a3a;color:#7f8da5}.day.quitStart{background:#28533d;color:#eafff0}.day.future{opacity:.35}
 .log{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.log:last-child{border:0}.log b{white-space:nowrap}.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 8px;font-size:11px;color:var(--muted);margin:3px 4px 0 0}
 .lungs{display:flex;align-items:center;gap:13px}.lungs svg{width:95px;flex-shrink:0}.bodycopy{flex:1}.bodycopy strong{display:block}.barrow{display:grid;grid-template-columns:90px 1fr 55px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.bar{height:7px;border-radius:10px;background:#294238;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
 @media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}.app{padding:23px 18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
@@ -50,7 +50,7 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
 </style>
 </head>
 <body><main class="app">
-<div class="top"><div class="brand">🌿 <span>СВОБОДЕН</span></div><div class="pill">ВЕРСИЯ 3.0</div></div>
+<div class="top"><div class="brand">🌿 <span>СВОБОДЕН</span></div><div class="pill">ВЕРСИЯ 3.0.1</div></div>
 <h1>Каждый час — твоя победа.</h1><p class="sub">Считай не то, от чего отказался, а то, что возвращаешь себе.</p>
 <div class="tabs">
  <button class="tab active" data-tab="home">Главная</button><button class="tab" data-tab="health">Организм</button><button class="tab" data-tab="money">Финансы</button><button class="tab" data-tab="diary">Дневник</button><button class="tab" data-tab="nrt">Никоретте</button><button class="tab" data-tab="achievements">Награды</button><button class="tab" data-tab="settings">Настройки</button>
@@ -70,7 +70,7 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
  <section class="section"><h2>🏅 Ближайшие рубежи</h2><div class="card" id="levels"></div></section>
  <section class="section"><div class="section-head"><h2>✨ Твои награды</h2><span class="small" id="achievementCount">0 открыто</span></div><div class="badgegrid" id="achievementPreview"></div></section>
  <section class="section"><div class="sos"><h3>🆘 Хочется закурить?</h3><p>Пережди волну тяги. Сменить обстановку, выпить воды, пройтись или сделать несколько спокойных выдохов — уже полезный шаг.</p><button class="btn full" id="sosBtn">Запустить 5 минут</button><div id="sosTimer" class="small" style="margin-top:9px"></div></div></section>
- <section class="section"><h2>💬 Напоминание дня</h2><div class="quote"><small>ТВОЯ МОТИВАЦИЯ</small><span id="quote">Ты не лишаешь себя сигарет. Ты возвращаешь себе время, деньги и свободу выбора.</span><div style="margin-top:11px"><button class="btn secondary" id="newQuote">Другая мысль</button></div></div></section>
+ <section class="section"><h2>💬 Напоминание дня</h2><div class="quote"><small>ОДНА ИЗ 65 МЫСЛЕЙ ДЛЯ ТЕБЯ</small><span id="quote">Ты не лишаешь себя сигарет. Ты возвращаешь себе время, деньги и свободу выбора.</span><div style="margin-top:11px"><button class="btn secondary" id="newQuote">Другая мысль</button></div></div></section>
 </section>
 <section id="tab-health" class="hidden">
  <h2>🫁 Карта восстановления организма</h2>
@@ -87,8 +87,8 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
   <div class="grid" style="margin-top:0"><div><div class="metric-label">Экономия в день</div><div class="metric positive" id="dailySave">154,05 ₽</div></div><div><div class="metric-label">Прогноз за год</div><div class="metric" id="yearSave">56 228 ₽</div></div></div>
   <div class="field"><label>Сигарет в день до отказа</label><input id="cigs" type="number" min="1" max="100" value="13"></div>
   <div class="formgrid"><div class="field"><label>Цена пачки, ₽</label><input id="packPrice" type="number" min="0" value="237"></div><div class="field"><label>Сигарет в пачке</label><input id="packSize" type="number" min="1" value="20"></div></div>
-  <div class="field"><label>Расходы на жвачки и спрей, ₽</label><input id="aidCost" type="number" min="0" value="2000"></div>
-  <p class="notice">Указано 2 000 ₽ как нижняя граница твоей оценки «более 2 000 ₽». Введи точную сумму, когда будет возможность. Экономия рассчитывается по пропорции стоимости пачки.</p>
+  <div class="field"><label>Стартовые расходы на НЗТ, ₽</label><input id="aidCost" type="number" min="0" value="2000"></div>
+  <p class="notice">Укажи уже понесённые расходы на НЗТ до начала ведения журнала. Покупки, добавленные ниже, будут прибавляться к этой сумме. Так расходы не потеряются при добавлении новых записей.</p>
   <h3 style="font-size:15px;margin-top:18px">Прогноз накоплений</h3><div id="forecast"></div>
  </div>
  <div class="section"><h2>🧾 Журнал расходов на отказ</h2><div class="card"><div class="formgrid"><div class="field"><label>Средство</label><select id="expenseType"><option>Никотиновые жвачки</option><option>Никотиновый спрей</option><option>Другое</option></select></div><div class="field"><label>Сумма, ₽</label><input id="expenseAmount" type="number" min="0" placeholder="Например, 650"></div></div><button class="btn full" id="addExpense">Добавить покупку</button><div id="expenseList" style="margin-top:10px"></div></div></div>
@@ -164,27 +164,113 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
   <p class="notice">Данные хранятся локально в браузере на этом устройстве. Экспортируй резервную копию перед очисткой браузера или переносом на другой телефон.</p>
  </div>
 </section>
-<div class="footer">«СВОБОДЕН» · личный трекер отказа от курения · версия 3.0</div>
+<div class="footer">«СВОБОДЕН» · личный трекер отказа от курения · версия 3.0.1</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const defaults={cigs:13,packPrice:237,packSize:20,aidCost:2000,quitDate:'2026-12-11T20:00',goalName:'',goalCost:0,goalSaved:0,reason:'',expenses:[],cravings:[],nrtLogs:[],currency:'₽',reminderEnabled:false,reminderTime:'20:00'};
-let data;try{const old=JSON.parse(localStorage.getItem('svoboden-v2')||'{}');const current=JSON.parse(localStorage.getItem('svoboden-v3')||'null');data={...defaults,...(current||old)};}catch{data={...defaults};}
+let data;
+try {
+ const old=JSON.parse(localStorage.getItem('svoboden-v2')||'{}');
+ const current=JSON.parse(localStorage.getItem('svoboden-v3')||'null');
+ const source=(current&&typeof current==='object'&&!Array.isArray(current))?current:((old&&typeof old==='object'&&!Array.isArray(old))?old:{});
+ data={...defaults,...source};
+ data.expenses=Array.isArray(data.expenses)?data.expenses.filter(x=>x&&typeof x==='object'):[];
+ data.cravings=Array.isArray(data.cravings)?data.cravings.filter(x=>x&&typeof x==='object'):[];
+ data.nrtLogs=Array.isArray(data.nrtLogs)?data.nrtLogs.filter(x=>x&&typeof x==='object'):[];
+ // В 3.0 при наличии записей журнала aidCost не участвовал в расчёте.
+ // Для старых данных с журналом обнуляем базовую сумму, чтобы не задвоить расходы.
+ if(data.expenses.length && !source.aidCostBaseMigrated){data.aidCost=0;}
+ data.aidCostBaseMigrated=true;
+} catch { data={...defaults}; }
+
 const milestones=[['🌱','20 минут',1200],['🌤️','12 часов',43200],['🏁','24 часа',86400],['🛡️','3 дня',259200],['⭐','1 неделя',604800],['💪','2 недели',1209600],['🏆','1 месяц',2592000],['🔥','3 месяца',7776000],['🌳','6 месяцев',15552000],['👑','1 год',31536000]];
 const health=[['20 минут','Пульс и артериальное давление начинают возвращаться к обычному уровню.',1200],['12 часов','Уровень угарного газа в крови обычно снижается до нормы.',43200],['2–12 недель','Улучшается кровообращение и функция лёгких.',1209600],['1–9 месяцев','У многих уменьшаются кашель и одышка.',2592000],['1 год','Риск ишемической болезни сердца существенно ниже, чем у продолжающего курить.',31536000]];
-const quotes=['Ты не лишаешь себя сигарет. Ты возвращаешь себе время, деньги и свободу выбора.','Тяга — это временная волна, а не приказ. Дай ей пройти.','Сегодняшний отказ — вклад в здоровье и спокойствие будущего себя.','Не нужно быть идеальным. Нужно продолжать выбирать жизнь без сигарет.','Каждый некупленный рубль работает на твою собственную цель.','Ты уже начал. Следующий шаг — прожить сегодняшний день.','Жвачка или спрей по инструкции — инструмент отказа от сигарет, а не поражение.'];
-function persist(){const raw=JSON.stringify(data);localStorage.setItem('svoboden-v3',raw);localStorage.setItem('svoboden-v2',raw);}
-function elapsed(){return Math.max(0,Date.now()-new Date(data.quitDate).getTime());}
+const quotes=[
+  "Ты не лишаешь себя сигарет. Ты возвращаешь себе время, деньги и свободу выбора.",
+  "Тяга — это волна, а не приказ. Ей не обязательно подчиняться.",
+  "Не нужно победить всю жизнь без сигарет сегодня. Достаточно выбрать этот день.",
+  "Каждый раз, когда ты переживаешь тягу, ты тренируешь новый способ заботиться о себе.",
+  "Пауза между желанием и действием — место, где появляется свобода выбора.",
+  "Ты можешь скучать по привычке и всё равно не возвращаться к ней.",
+  "Сложный момент не отменяет весь путь, который ты уже прошёл.",
+  "Не требуй от себя идеального настроения. Достаточно не закурить в этом настроении.",
+  "Тяга усиливается, достигает пика и ослабевает. Дай себе время переждать её.",
+  "Сегодня ты вкладываешься не в запрет, а в жизнь, в которой сигарета больше не управляет расписанием.",
+  "Один спокойный вдох, стакан воды и смена обстановки — уже новый сценарий.",
+  "Твоя цель — не доказать силу воли, а создать условия, в которых легче оставаться свободным.",
+  "Не сравнивай свой путь с чужим. Твой прогресс измеряется твоими шагами.",
+  "Если сегодня трудно, уменьши задачу: проживи ближайшие десять минут без сигареты.",
+  "Ты имеешь право отдыхать, нервничать и уставать без сигареты.",
+  "Привычка просит повторения. Ты можешь ответить ей новым действием.",
+  "Каждая невыкуренная сигарета — это решение в пользу себя.",
+  "Свобода складывается из небольших решений, принятых снова и снова.",
+  "Не обязательно чувствовать себя сильным, чтобы сделать сильный выбор.",
+  "Ты не начинаешь с нуля каждый день. Ты продолжаешь путь с уже накопленным опытом.",
+  "Пусть сегодня будет не идеальным, а свободным от сигарет.",
+  "Вместо «мне нельзя» попробуй сказать: «я выбираю не курить».",
+  "Сигарета обещает короткую паузу. Ты можешь дать себе паузу и без неё.",
+  "План на тягу лучше, чем спор с тягой: вода, движение, дыхание, поддержка.",
+  "Усталость — повод отдохнуть, а не повод возвращаться к старому ритуалу.",
+  "Ты можешь изменить привычный маршрут, чашку кофе или место перерыва — и изменить ход дня.",
+  "Не обесценивай тихие победы. Иногда главная победа — просто продолжить обычный день без курения.",
+  "Если накрывает желание, отложи решение на пять минут. Потом решишь снова.",
+  "Не нужно расплачиваться сигаретой за стресс. Стрессу нужна забота, а не дым.",
+  "Пусть деньги, которые раньше уходили на сигареты, теперь работают на твою мечту.",
+  "С каждым днём ты лучше узнаёшь свои триггеры и находишь способы обходиться без сигарет.",
+  "Просить поддержки — не слабость. Это один из способов не оставаться с трудностью в одиночку.",
+  "Если привычная ситуация вызывает тягу, это сигнал подготовить новый ритуал.",
+  "Твоё прошлое объясняет привычку, но не обязано определять следующий выбор.",
+  "Победа — не отсутствие мыслей о сигаретах. Победа — возможность не следовать за каждой такой мыслью.",
+  "Сделай сегодняшний перерыв своим: выйди на воздух, пройдись, послушай музыку.",
+  "Не жди подходящего настроения. Маленькое полезное действие может прийти первым.",
+  "Ты заслуживаешь заботы не после достижения цели, а уже сейчас.",
+  "Не превращай один трудный час в вывод обо всём своём будущем.",
+  "Каждый день без сигарет — это опыт, на который можно опереться завтра.",
+  "Пусть напоминанием о прогрессе будут не только цифры, но и новые привычки.",
+  "Когда хочется закурить, спроси себя: что мне сейчас действительно нужно — отдых, еда, вода, разговор или движение?",
+  "Ты можешь оставить старый ритуал, сохранив саму паузу. Замени сигарету чем-то полезным.",
+  "Не нужно бороться с собой. Попробуй быть на своей стороне.",
+  "Сегодняшний выбор не обязан быть громким. Он просто должен быть твоим.",
+  "Срыв не должен становиться приговором. Если он случился, остановись, разберись в причине и вернись к плану.",
+  "Не используй чувство вины как топливо. Лучше используй любопытство: что поможет в следующий раз?",
+  "Ты не обязан справляться одинаково каждый день. Поддержка и помощь доступны.",
+  "Маленькая прогулка может стать новым началом перерыва.",
+  "Твоя жизнь больше, чем привычка, которая занимала в ней несколько минут.",
+  "Сохрани этот момент: ты заметил тягу и решил позаботиться о себе.",
+  "Не нужно заслуживать право на свободу. Можно выбирать её снова прямо сейчас.",
+  "Пусть сегодняшний вечер станет ещё одним доказательством: отдых возможен без сигареты.",
+  "Тебе не нужно компенсировать отказ чем-то вредным. Выбирай то, после чего тебе действительно лучше.",
+  "Веди дневник без осуждения. Честные наблюдения помогают находить решения.",
+  "Каждая запись о тяге — не отметка о слабости, а подсказка о том, что тебе помогает.",
+  "Если кофе связан с курением, попробуй временно изменить напиток, место или порядок действий.",
+  "Если после еды хочется курить, заранее придумай новый финал: почистить зубы, пройтись или заварить чай.",
+  "Не нужно решать вопрос «навсегда» каждую минуту. Реши не курить сейчас.",
+  "Ты строишь не только отказ от сигарет, но и новую повседневность.",
+  "Пусть сегодняшняя экономия станет видимым напоминанием о твоём выборе.",
+  "Ты уже сделал важное: начал замечать автоматическую привычку и возвращать себе решение.",
+  "Никотинозаместительная терапия по инструкции — инструмент поддержки, а не повод стыдиться.",
+  "Если тяжело, обсуди поддержку с врачом или фармацевтом. Не обязательно проходить этот путь в одиночку.",
+  "День за днём ты освобождаешь место для привычек, которые помогают тебе жить лучше."
+];
+function persist(){
+ const raw=JSON.stringify(data);
+ try { localStorage.setItem('svoboden-v3',raw); localStorage.setItem('svoboden-v2',raw); }
+ catch(e){ alert('Не удалось сохранить данные. Освободи место в браузере и экспортируй резервную копию.'); console.error(e); }
+}
+function validQuitDate(value){const t=new Date(value).getTime();return Number.isFinite(t)&&t<=Date.now();}
+function elapsed(){const t=new Date(data.quitDate).getTime();return Number.isFinite(t)?Math.max(0,Date.now()-t):0;}
+
 function rub(n){return Math.round(n).toLocaleString('ru-RU')+' '+(data.currency||'₽');}
 function fmt(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:2});}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function duration(ms){let n=Math.ceil(ms/1000),d=Math.floor(n/86400);n%=86400;let h=Math.floor(n/3600);n%=3600;let m=Math.floor(n/60);return [d?d+' дн.':'',h?h+' ч.':'',m?m+' мин.':''].filter(Boolean).join(' ')||'меньше минуты';}
-function metrics(){let seconds=Math.floor(elapsed()/1000),days=seconds/86400,perDay=(+data.cigs||0)/(+data.packSize||20)*(+data.packPrice||0),saved=perDay*days,not=Math.floor((+data.cigs||0)*days),cost=data.expenses.length?data.expenses.reduce((a,x)=>a+(+x.amount||0),0):(+data.aidCost||0);return {seconds,days,perDay,saved,not,cost,net:saved-cost};}
+function metrics(){const seconds=Math.floor(elapsed()/1000),days=seconds/86400,packSize=Math.max(1,+data.packSize||20),cigs=Math.max(0,+data.cigs||0),perDay=cigs/packSize*Math.max(0,+data.packPrice||0),saved=perDay*days,not=Math.floor(cigs*days),logged=(data.expenses||[]).reduce((a,x)=>a+Math.max(0,+x.amount||0),0),cost=Math.max(0,+data.aidCost||0)+logged;return {seconds,days,perDay,saved,not,cost,net:saved-cost};}
 const awards=[
  ['🌱','Первый шаг','20 минут без сигарет',x=>x.seconds>=1200],['🌤️','Первые сутки','24 часа без сигарет',x=>x.seconds>=86400],['🛡️','Три дня','72 часа без сигарет',x=>x.seconds>=259200],['⭐','Неделя свободы','7 дней без сигарет',x=>x.seconds>=604800],['💪','Две недели','14 дней без сигарет',x=>x.seconds>=1209600],['🏆','Первый месяц','30 дней без сигарет',x=>x.seconds>=2592000],['🌳','Полгода','6 месяцев без сигарет',x=>x.seconds>=15552000],['👑','Год свободы','365 дней без сигарет',x=>x.seconds>=31536000],['💰','Первая тысяча','Сэкономлено 1 000 ₽',x=>x.saved>=1000],['💎','Пять тысяч','Сэкономлено 5 000 ₽',x=>x.saved>=5000],['📝','Наблюдатель','Записано 5 эпизодов тяги',x=>(data.cravings||[]).length>=5],['🧭','Нашёл закономерность','Записано 15 эпизодов тяги',x=>(data.cravings||[]).length>=15],['🤝','Забота о себе','Зафиксировано первое применение НЗТ',x=>(data.nrtLogs||[]).length>=1]
 ];
 function renderAwards(x){const earned=awards.filter(a=>a[3](x)).length;const html=awards.map(a=>`<div class="achievement ${a[3](x)?'':'locked'}"><div style="font-size:22px">${a[0]}</div><b>${a[1]}</b><span>${a[2]} · ${a[3](x)?'Получено':'Ещё впереди'}</span></div>`).join('');$('achievementCount').textContent=earned+' / '+awards.length+' открыто';$('achievementPreview').innerHTML=awards.filter(a=>a[3](x)).slice(-4).map(a=>`<div class="achievement"><div style="font-size:20px">${a[0]}</div><b>${a[1]}</b><span>Получено</span></div>`).join('')||'<div class="small">Первая награда уже близко. Продолжай.</div>';$('achievementSummary').textContent=earned+' / '+awards.length;$('achievementBar').style.width=(earned/awards.length*100)+'%';$('achievementGrid').innerHTML=html;}
-function renderFinance(x){$('grossSaved').textContent=rub(x.saved);$('totalAid').textContent=rub(x.cost);$('netAnalytic').textContent=(x.net>=0?'+':'−')+rub(Math.abs(x.net));$('monthProjection').textContent=rub(x.perDay*30);const vals=[7,14,30,60,90].map(n=>({n,v:Math.max(0,x.perDay*n-x.cost)}));const max=Math.max(1,...vals.map(v=>v.v));$('financeBars').innerHTML=vals.map(v=>`<div class="statbar"><span>${v.n} дней</span><div class="track"><i style="width:${Math.max(2,v.v/max*100)}%"></i></div><b>${rub(v.v)}</b></div>`).join('');$('financeInsight').textContent=x.net<0?'Пока расходы на средства отказа выше накопленной экономии на сигаретах. Это ожидаемо на раннем этапе; динамика будет меняться со временем.':'Чистая экономия уже положительная. Продолжай фиксировать покупки НЗТ, чтобы расчёт оставался точным.';}
+function renderFinance(x){$('grossSaved').textContent=rub(x.saved);$('totalAid').textContent=rub(x.cost);$('netAnalytic').textContent=(x.net>=0?'+':'−')+rub(Math.abs(x.net));$('monthProjection').textContent=rub(x.perDay*30);const vals=[7,14,30,60,90].map(n=>({n,v:x.net+x.perDay*n}));const max=Math.max(1,...vals.map(v=>Math.abs(v.v)));$('financeBars').innerHTML=vals.map(v=>`<div class="statbar"><span>${v.n} дней</span><div class="track"><i style="width:${Math.max(2,Math.abs(v.v)/max*100)}%"></i></div><b>${(v.v>=0?'+':'−')+rub(Math.abs(v.v))}</b></div>`).join('');$('financeInsight').textContent=x.net<0?'Пока расходы на средства отказа выше накопленной экономии на сигаретах. Это ожидаемо на раннем этапе; динамика будет меняться со временем.':'Чистая экономия уже положительная. Продолжай фиксировать покупки НЗТ, чтобы расчёт оставался точным.';}
 function renderCravingInsights(){const a=data.cravings||[];if(!a.length){$('cravingInsights').textContent='Добавь несколько записей — появятся закономерности.';return;}const countBy=k=>{const m={};a.forEach(z=>{const v=z[k]||'Не указано';m[v]=(m[v]||0)+1;});return Object.entries(m).sort((x,y)=>y[1]-x[1]);};const triggers=countBy('trigger'),moods=countBy('mood'),places=countBy('place');const rows=(title,arr)=>`<b>${title}</b>${arr.slice(0,3).map(([k,v])=>`<div class="statbar"><span>${esc(k)}</span><div class="track"><i style="width:${v/a.length*100}%"></i></div><b>${v} раз</b></div>`).join('')}`;$('cravingInsights').innerHTML=`<div class="small">Всего записей: ${a.length}. Это личная статистика, не медицинская диагностика.</div><div class="insight">${rows('Частые триггеры',triggers)}</div><div class="insight">${rows('Настроение',moods)}</div><div class="insight">${rows('Место / ситуация',places)}</div>`;}
 function render(){
  const x=metrics(),d=Math.floor(x.seconds/86400),h=Math.floor(x.seconds%86400/3600),m=Math.floor(x.seconds%3600/60),s=x.seconds%60;
@@ -195,7 +281,7 @@ function render(){
  $('goalTitle').textContent=next?'Следующая отметка: '+next[1]:'Годовой рубеж пройден!';$('goalPercent').textContent=Math.floor(pct)+'%';$('goalBar').style.width=pct+'%';$('goalHint').textContent=next?'Осталось '+duration(Math.max(0,end-x.seconds))+'. Каждый день имеет значение.':'Ты прошёл годовой рубеж — сильное достижение.';
  $('levels').innerHTML=milestones.map(z=>`<div class="level ${x.seconds>=z[2]?'done':''}"><div class="medal">${z[0]}</div><div><strong>${z[1]}</strong><span class="small">${x.seconds>=z[2]?'Рубеж пройден':'Впереди'}</span></div><span class="tag">${x.seconds>=z[2]?'✓ Пройдено':'Ещё впереди'}</span></div>`).join('');
  $('dailySave').textContent=rub(x.perDay);$('yearSave').textContent=rub(x.perDay*365);
- $('forecast').innerHTML=[7,30,90,180,365].map(n=>`<div class="log"><span>${n} дней <span class="small">· после вычета текущих расходов</span></span><b>${(x.perDay*n-x.cost)>=0?'+':'−'}${rub(Math.abs(x.perDay*n-x.cost))}</b></div>`).join('');
+ $('forecast').innerHTML=[7,30,90,180,365].map(n=>`<div class="log"><span>${n} дней <span class="small">· с учётом уже понесённых расходов</span></span><b>${(x.net+x.perDay*n)>=0?'+':'−'}${rub(Math.abs(x.net+x.perDay*n))}</b></div>`).join('');
  const gc=+data.goalCost||0,gs=+data.goalSaved||0,gp=gc?Math.min(100,gs/gc*100):0;$('purchaseProgress').textContent=Math.floor(gp)+'%';$('purchaseLeft').textContent=gc?'Осталось '+rub(Math.max(0,gc-gs)):'Укажи цель';$('purchaseBar').style.width=gp+'%';
  $('purchaseIdeas').textContent=gc&&x.perDay>0?`При текущей экономии цель ${esc(data.goalName||'')} соответствует примерно ${Math.ceil(gc/x.perDay)} дням отказа от сигарет (без учёта расходов на средства отказа).`:'Можно поставить любую личную цель — от небольшого подарка себе до поездки.';
  $('expenseList').innerHTML=data.expenses.length?data.expenses.map((z,i)=>`<div class="log"><span>${esc(z.type)} · ${esc(z.date)}</span><b>${rub(+z.amount)}</b><button class="btn danger" style="padding:4px 8px" onclick="removeExpense(${i})">×</button></div>`).join(''):'<span class="small">Отдельных покупок пока нет. В расчёте используется стартовая оценка расходов.</span>';
@@ -204,25 +290,26 @@ function render(){
 }
 function renderHealth(sec){$('healthTimeline').innerHTML=health.map(z=>`<div class="health-item"><b>${z[0]} ${sec>=z[2]?'✓':''}</b><span>${z[1]}</span><div class="chip">${sec>=z[2]?'Ориентировочный срок достигнут':'Этап впереди'}</div></div>`).join('');}
 function renderNrt(){const a=data.nrtLogs||[];$('nrtCountLabel').textContent=a.length+' записей';$('nrtList').innerHTML=a.length?[...a].reverse().map(z=>`<div class="log"><span><b>${esc(z.type)}</b> · ${esc(z.count)} шт.<br><span class="small">${esc(z.strength||'Вариант не указан')} · ${esc(z.date)}</span></span></div>`).join(''):'Пока записей нет.';}
-function renderCalendar(){let q=new Date(data.quitDate),now=new Date(),y=now.getFullYear(),mo=now.getMonth(),first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate();$('monthTitle').textContent=now.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let out=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(t=>`<div class="day head">${t}</div>`).join('');let offset=(first+6)%7;for(let i=0;i<offset;i++)out+='<div class="day head"></div>';for(let n=1;n<=days;n++){let dt=new Date(y,mo,n),cls=dt>now?'future':dt.toDateString()===now.toDateString()?'today':'past';if(dt>=new Date(q.getFullYear(),q.getMonth(),q.getDate())&&dt<=now)cls+=' past';out+=`<div class="day ${cls}">${n}</div>`;}$('calendar').innerHTML=out;}
+function renderCalendar(){const q=new Date(data.quitDate),now=new Date(),y=now.getFullYear(),mo=now.getMonth(),first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate(),qDay=new Date(q.getFullYear(),q.getMonth(),q.getDate());$('monthTitle').textContent=now.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let out=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(t=>`<div class="day head">${t}</div>`).join('');const offset=(first+6)%7;for(let i=0;i<offset;i++)out+='<div class="day head"></div>';for(let n=1;n<=days;n++){const dt=new Date(y,mo,n),isFuture=dt>new Date(now.getFullYear(),now.getMonth(),now.getDate()),isToday=dt.toDateString()===now.toDateString(),isQuitDay=dt.toDateString()===qDay.toDateString();let cls=isFuture?'future':(dt<qDay?'beforeQuit':(dt<=now?'past':''));if(isToday)cls+=' today';if(isQuitDay&&dt<=now)cls+=' quitStart';out+=`<div class="day ${cls}" title="${dt<qDay?'До даты отказа':(dt<=now?'Период без сигарет':'Будущая дата')}">${n}</div>`;}$('calendar').innerHTML=out;}
 window.removeExpense=i=>{data.expenses.splice(i,1);persist();render();};
 function fillInputs(){['cigs','packPrice','packSize','aidCost','goalName','goalCost','goalSaved','reason','quitDate','currency','reminderTime'].forEach(k=>{if($(k))$(k).value=data[k]??defaults[k];});if($('reminderEnabled'))$('reminderEnabled').checked=!!data.reminderEnabled;}
-function readInputs(){['cigs','packPrice','packSize','aidCost','goalCost','goalSaved'].forEach(k=>data[k]=Math.max(0,Number($(k).value)||0));['goalName','reason','quitDate','currency'].forEach(k=>data[k]=$(k).value);persist();render();}
+function readInputs(){['cigs','packPrice','packSize','aidCost','goalCost','goalSaved'].forEach(k=>data[k]=Math.max(0,Number($(k).value)||0));['goalName','reason','currency'].forEach(k=>data[k]=$(k).value);if(validQuitDate($('quitDate').value))data.quitDate=$('quitDate').value;persist();render();}
 ['cigs','packPrice','packSize','aidCost','goalName','goalCost','goalSaved'].forEach(k=>$(k).addEventListener('change',readInputs));
-$('saveSettings').onclick=()=>{data.quitDate=$('quitDate').value;data.currency=$('currency').value;data.reminderTime=$('reminderTime').value||'20:00';data.reminderEnabled=$('reminderEnabled').checked;persist();render();scheduleReminderCheck();alert('Настройки сохранены.');};
+$('saveSettings').onclick=()=>{const q=$('quitDate').value;if(!validQuitDate(q)){alert('Проверь дату и время последней сигареты: значение не должно быть пустым или находиться в будущем.');return;}data.quitDate=q;data.currency=$('currency').value;data.reminderTime=$('reminderTime').value||'20:00';data.reminderEnabled=$('reminderEnabled').checked;persist();render();scheduleReminderCheck();alert('Настройки сохранены.');};
 $('saveReason').onclick=()=>{data.reason=$('reason').value;persist();alert('Причины сохранены.');};
 $('addExpense').onclick=()=>{let amount=Number($('expenseAmount').value);if(!amount||amount<0){alert('Укажи сумму покупки.');return;}data.expenses.push({type:$('expenseType').value,amount,date:new Date().toLocaleDateString('ru-RU')});$('expenseAmount').value='';persist();render();};
 $('addCraving').onclick=()=>{data.cravings.push({level:$('cravingLevel').value,trigger:$('cravingTrigger').value,mood:$('cravingMood').value,place:$('cravingPlace').value,help:$('cravingHelp').value,note:$('cravingNote').value,date:new Date().toLocaleString('ru-RU')});$('cravingHelp').value='';$('cravingNote').value='';persist();render();};
 $('addNrt').onclick=()=>{const count=Math.max(1,Math.min(100,Number($('nrtCount').value)||1));data.nrtLogs=data.nrtLogs||[];data.nrtLogs.push({type:$('nrtType').value,count,strength:$('nrtStrength').value.trim(),date:new Date().toLocaleString('ru-RU')});persist();$('nrtCount').value=1;render();};
-$('newQuote').onclick=()=>{$('quote').textContent=quotes[Math.floor(Math.random()*quotes.length)];};
+let lastQuoteIndex=-1;$('newQuote').onclick=()=>{let i=Math.floor(Math.random()*quotes.length);if(quotes.length>1&&i===lastQuoteIndex)i=(i+1)%quotes.length;lastQuoteIndex=i;$('quote').textContent=quotes[i];};
 let sosTimer=null,left=0;$('sosBtn').onclick=()=>{if(sosTimer)clearInterval(sosTimer);left=300;$('sosBtn').disabled=true;$('sosTimer').textContent='Сделай спокойный вдох и более длинный выдох. Выпей воды, отойди от привычного места.';sosTimer=setInterval(()=>{left--;$('sosTimer').textContent=`Осталось ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} · Эта волна пройдёт.`;if(left<=0){clearInterval(sosTimer);sosTimer=null;$('sosBtn').disabled=false;$('sosTimer').textContent='Пять минут позади. Ты справился с этой волной.';}},1000);};
 $('enableNotifications').onclick=async()=>{if(!('Notification' in window)){$('notificationStatus').textContent='Этот браузер не поддерживает уведомления.';return;}try{const permission=await Notification.requestPermission();$('notificationStatus').textContent=permission==='granted'?'Уведомления разрешены. Включи ежедневное напоминание и сохрани настройки.': 'Разрешение не предоставлено. Его можно изменить в настройках сайта браузера.';}catch{$('notificationStatus').textContent='Не удалось запросить разрешение на уведомления.';}};
-let lastReminderDay='';function scheduleReminderCheck(){if(!data.reminderEnabled||!('Notification' in window)||Notification.permission!=='granted')return;const now=new Date(),[hh,mm]=(data.reminderTime||'20:00').split(':').map(Number),day=now.toLocaleDateString('sv-SE');if(now.getHours()===hh&&now.getMinutes()===mm&&lastReminderDay!==day){lastReminderDay=day;new Notification('СВОБОДЕН · ты справляешься',{body:'Проверь свой прогресс и отметь, как прошёл день.',icon:'icon-192.png'});}}setInterval(scheduleReminderCheck,30000);scheduleReminderCheck();
+function scheduleReminderCheck(){if(!data.reminderEnabled||!('Notification' in window)||Notification.permission!=='granted')return;const now=new Date(),parts=(data.reminderTime||'20:00').split(':').map(Number),hh=parts[0],mm=parts[1],day=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'),key='svoboden-reminder-day';if(!Number.isInteger(hh)||!Number.isInteger(mm))return;const due=now.getHours()*60+now.getMinutes()>=hh*60+mm;if(due&&localStorage.getItem(key)!==day){try{new Notification('СВОБОДЕН · ты справляешься',{body:'Проверь свой прогресс и отметь, как прошёл день.',icon:'./icon-192.png'});localStorage.setItem(key,day);}catch(e){console.warn('Notification:',e);}}}
+setInterval(scheduleReminderCheck,30000);scheduleReminderCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleReminderCheck();});window.addEventListener('focus',scheduleReminderCheck);
 $('export').onclick=()=>{readInputs();let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='svoboden-backup.json';a.click();URL.revokeObjectURL(u);};
-$('import').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data={...defaults,...JSON.parse(r.result)};persist();fillInputs();render();alert('Резервная копия восстановлена.');}catch{alert('Не удалось прочитать файл.');}};r.readAsText(f);};
+$('import').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('bad format');const candidate={...defaults,...parsed};if(!validQuitDate(candidate.quitDate))throw new Error('bad date');for(const k of ['expenses','cravings','nrtLogs'])if(!Array.isArray(candidate[k]))candidate[k]=[];candidate.expenses=candidate.expenses.filter(x=>x&&typeof x==='object'&&Number.isFinite(+x.amount)&&+x.amount>=0);candidate.cravings=candidate.cravings.filter(x=>x&&typeof x==='object');candidate.nrtLogs=candidate.nrtLogs.filter(x=>x&&typeof x==='object');data=candidate;persist();fillInputs();render();alert('Резервная копия восстановлена.');}catch{alert('Файл не прошёл проверку. Проверь формат, дату и целостность резервной копии. Текущие данные не изменены.');}finally{$('fileInput').value='';}};r.readAsText(f);};
 $('reset').onclick=()=>{if(confirm('Удалить все данные приложения? Сначала экспортируй резервную копию, если хочешь сохранить её.')){data={...defaults};persist();fillInputs();render();}};
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['home','health','money','diary','nrt','achievements','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));});
-fillInputs();render();setInterval(render,1000);
+fillInputs();$('quote').textContent=quotes[Math.floor(Math.random()*quotes.length)];render();setInterval(render,1000);
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
