@@ -10,7 +10,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="description" content="СВОБОДЕН 3.0 — личный трекер отказа от курения, тяги, восстановления и экономии">
+<meta name="description" content="СВОБОДЕН 3.5 — личный трекер отказа от курения, тяги, восстановления и экономии">
 <title>СВОБОДЕН 3.5</title>
 <style>
 :root{--bg:#0b1712;--panel:#142720;--panel2:#1b342b;--line:#29483b;--text:#eef7f1;--muted:#a9beb2;--green:#73d6a0;--gold:#f2ca75;--red:#f18d83;--blue:#8dc9e8}
@@ -28,7 +28,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}input,selec
 .sos{background:linear-gradient(135deg,#57332d,#38231f);border:1px solid #895248;border-radius:18px;padding:16px}.sos h3{margin:0 0 5px}.sos p{color:#f0c7bf;font-size:13px;margin:0 0 12px}
 .notice{color:var(--muted);font-size:11px;margin-top:9px}.health-item{padding:10px 0;border-bottom:1px solid var(--line)}.health-item b{display:block}.health-item span{font-size:12px;color:var(--muted)}
 .hidden{display:none!important}.footer{text-align:center;color:#789185;font-size:11px;margin-top:24px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 9px;margin:0 0 10px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:20px;padding:8px 12px;font-weight:700;font-size:12px}.tab.active{background:#28533d;color:#eafff0;border-color:#4b8662}
-.month{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border-radius:9px;background:#1a3027;display:grid;place-items:center;font-size:12px;color:var(--muted);position:relative}.day.head{background:transparent;font-size:10px}.day.past{background:#28533d;color:#eafff0}.day.today{outline:2px solid var(--gold)}.day.beforeQuit{background:#202a3a;color:#7f8da5}.day.quitStart{background:#28533d;color:#eafff0}.day.future{opacity:.35}
+.month{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{aspect-ratio:1;border-radius:9px;background:#1a3027;display:grid;place-items:center;font-size:12px;color:var(--muted);position:relative}.day.head{background:transparent;font-size:10px}.day.past{background:#28533d;color:#eafff0}.day.today{outline:2px solid var(--gold)}.day.beforeQuit{background:#202a3a;color:#7f8da5}.day.quitStart{background:linear-gradient(110deg,#202a3a 0 var(--quit-before,50%),#28533d var(--quit-before,50%) 100%);color:#eafff0}.day.future{opacity:.35}
 .log{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.log:last-child{border:0}.log b{white-space:nowrap}.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 8px;font-size:11px;color:var(--muted);margin:3px 4px 0 0}
 .lungs{display:flex;align-items:center;gap:13px}.lungs svg{width:95px;flex-shrink:0}.bodycopy{flex:1}.bodycopy strong{display:block}.barrow{display:grid;grid-template-columns:90px 1fr 55px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.bar{height:7px;border-radius:10px;background:#294238;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
 @media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}.app{padding:23px 18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
@@ -44,16 +44,16 @@ body{background:radial-gradient(ellipse at 10% -10%,#1b3150 0%,transparent 42%),
 input,select,textarea{background:#0d1728;border-color:#30415d}
 .sos{background:linear-gradient(135deg,#492b3c,#2c263d);border-color:#76516d}
 .insight{padding:12px;border:1px solid #30445e;border-radius:13px;background:#111e31;margin:8px 0}
-.statbar{display:grid;grid-template-columns:78px 1fr 64px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.statbar .track{height:8px;background:#26364d;border-radius:20px;overflow:hidden}.statbar .track i{display:block;height:100%;background:linear-gradient(90deg,#63e6be,#8eb8ff);border-radius:20px}
+.statbar{display:grid;grid-template-columns:78px 1fr 64px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.statbar .track{height:8px;background:#26364d;border-radius:20px;overflow:hidden}.statbar .track i{display:block;height:100%;background:linear-gradient(90deg,#63e6be,#8eb8ff);border-radius:20px}.chart-wrap{width:100%;overflow:hidden}.finance-svg{display:block;width:100%;height:auto;min-height:190px}.chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:11px;color:var(--muted)}.chart-legend span{display:inline-flex;align-items:center;gap:5px}.chart-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.legend-gross{background:#63e6be}.legend-cost{background:#ff8f9b}.legend-net{background:#8eb8ff}.chart-grid{stroke:#34445d;stroke-width:1;stroke-dasharray:3 4}.chart-zero{stroke:#d2d9e8;stroke-width:1.4}.chart-label{fill:#a5b2ca;font-size:10px}.chart-line{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.chart-dot{stroke:#0d1728;stroke-width:1.5}
 .badgegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.achievement{border:1px solid var(--line);border-radius:13px;padding:11px;background:#121e31}.achievement.locked{opacity:.48;filter:saturate(.4)}.achievement b{display:block;font-size:13px}.achievement span{font-size:11px;color:var(--muted)}
 @media(min-width:620px){.badgegrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body><main class="app">
-<div class="top"><div class="brand">🌿 <span>СВОБОДЕН</span></div><div class="pill">ВЕРСИЯ 3.0.1</div></div>
+<div class="top"><div class="brand">🌿 <span>СВОБОДЕН</span></div><div class="pill">ВЕРСИЯ 3.5</div></div>
 <h1>Каждый час — твоя победа.</h1><p class="sub">Считай не то, от чего отказался, а то, что возвращаешь себе.</p>
 <div class="tabs">
- <button class="tab active" data-tab="home">Главная</button><button class="tab" data-tab="health">Организм</button><button class="tab" data-tab="money">Финансы</button><button class="tab" data-tab="diary">Дневник</button><button class="tab" data-tab="nrt">Никоретте</button><button class="tab" data-tab="achievements">Награды</button><button class="tab" data-tab="sos">SOS 2.0</button><button class="tab" data-tab="settings">Настройки</button>
+ <button class="tab active" data-tab="home">Главная</button><button class="tab" data-tab="health">Организм</button><button class="tab" data-tab="money">Финансы</button><button class="tab" data-tab="savings">Копилка</button><button class="tab" data-tab="diary">Дневник</button><button class="tab" data-tab="nrt">Никоретте</button><button class="tab" data-tab="achievements">Награды</button><button class="tab" data-tab="sos">SOS 2.0</button><button class="tab" data-tab="settings">Настройки</button>
 </div>
 <section id="tab-home">
  <div class="hero"><div class="eyebrow">Время без сигарет</div><div class="timer" id="timer">—</div><div class="timer-label">дни · часы · минуты · секунды</div><div class="since" id="sinceText"></div></div>
@@ -126,9 +126,33 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
   <div id="purchaseIdeas" class="small" style="margin-top:12px"></div>
  </div></div>
  <div class="section"><h2>📊 Финансовая аналитика</h2><div class="card">
-  <div class="grid" style="margin-top:0"><div><div class="metric-label">Валовая экономия</div><div class="metric positive" id="grossSaved">0 ₽</div></div><div><div class="metric-label">Расходы на отказ</div><div class="metric" id="totalAid">0 ₽</div></div><div><div class="metric-label">Чистый результат</div><div class="metric" id="netAnalytic">0 ₽</div></div><div><div class="metric-label">Экономия за 30 дней</div><div class="metric" id="monthProjection">0 ₽</div></div></div>
-  <div class="insight"><b>Динамика накоплений</b><div id="financeBars"></div></div><div class="small" id="financeInsight">Показатели обновляются на основе заданной цены пачки и зарегистрированных расходов.</div>
+  <div class="grid" style="margin-top:0"><div><div class="metric-label">Валовая экономия</div><div class="metric positive" id="grossSaved">0 ₽</div></div><div><div class="metric-label">Расходы на отказ</div><div class="metric" id="totalAid">0 ₽</div></div><div><div class="metric-label">Чистый результат</div><div class="metric" id="netAnalytic">0 ₽</div></div><div><div class="metric-label">Валовая экономия за 30 дней</div><div class="metric" id="monthProjection">0 ₽</div></div></div>
+  <div class="insight"><b>Фактическая динамика с даты отказа</b><div id="financeChart" role="img" aria-label="График валовой экономии, расходов на отказ и чистого результата"></div><div class="chart-legend"><span><i class="legend-gross"></i>Валовая экономия</span><span><i class="legend-cost"></i>Расходы</span><span><i class="legend-net"></i>Чистый результат</span></div><div class="small" id="financeChartNote"></div></div><div class="insight"><b>Прогноз чистого результата</b><div id="financeBars"></div><div class="small">Прогноз предполагает отсутствие новых расходов на НЗТ. Это не фактические накопления.</div></div><div class="small" id="financeInsight">Показатели рассчитываются по времени отказа и зарегистрированным расходам.</div>
  </div></div>
+</section>
+<section id="tab-savings" class="hidden">
+ <h2>🐷 Копилка и цели покупок</h2>
+ <p class="sub">Здесь учитываются только реальные деньги, которые ты отметил как отложенные. Экономия от некупленных сигарет сама по себе в копилку не зачисляется.</p>
+ <div class="grid">
+  <div class="card"><div class="metric-label">Реально отложено</div><div class="metric positive" id="savingsBalance">0 ₽</div><div class="small">с учётом пополнений и снятий</div></div>
+  <div class="card"><div class="metric-label">Всего пополнено</div><div class="metric" id="savingsDeposited">0 ₽</div><div class="small">за всё время</div></div>
+  <div class="card"><div class="metric-label">Всего снято</div><div class="metric" id="savingsWithdrawn">0 ₽</div><div class="small">за всё время</div></div>
+  <div class="card"><div class="metric-label">Активные цели</div><div class="metric" id="savingsGoalCount">0</div><div class="small">личные покупки и планы</div></div>
+ </div>
+ <div class="section"><h2>🎯 Добавить цель</h2><div class="card">
+  <div class="field"><label>Название цели</label><input id="newSavingsGoalName" maxlength="60" placeholder="Например, новые наушники"></div>
+  <div class="formgrid"><div class="field"><label>Стоимость, ₽</label><input id="newSavingsGoalCost" type="number" min="1" step="0.01" placeholder="15000"></div><div class="field"><label>Желаемый срок (необязательно)</label><input id="newSavingsGoalDate" type="date"></div></div>
+  <button class="btn full" id="addSavingsGoal">Создать цель</button>
+ </div></div>
+ <div class="section"><h2>💳 Пополнить копилку или снять деньги</h2><div class="card">
+  <div class="formgrid"><div class="field"><label>Операция</label><select id="savingsOperation"><option value="deposit">Пополнение</option><option value="withdraw">Снятие</option></select></div><div class="field"><label>Сумма, ₽</label><input id="savingsAmount" type="number" min="0.01" step="0.01" placeholder="500"></div></div>
+  <div class="field"><label>Куда зачислить / откуда снять</label><select id="savingsGoalSelect"><option value="">Общий резерв</option></select></div>
+  <div class="field"><label>Комментарий (необязательно)</label><input id="savingsNote" maxlength="120" placeholder="Например, отложил после зарплаты"></div>
+  <button class="btn full" id="saveSavingsTransaction">Сохранить операцию</button>
+  <p class="notice">Пополнение увеличивает фактический остаток. Снятие уменьшает его. Нельзя снять больше, чем числится в выбранном резерве или на конкретной цели.</p>
+ </div></div>
+ <div class="section"><div class="section-head"><h2>Мои цели</h2><span class="small" id="savingsGoalsCaption">0 целей</span></div><div id="savingsGoalsList" class="card">Пока целей нет.</div></div>
+ <div class="section"><h2>📒 История операций</h2><div class="card" id="savingsTransactionsList">Операций пока нет.</div></div>
 </section>
 <section id="tab-diary" class="hidden">
  <h2>📓 Дневник тяги и самочувствия</h2><div class="card">
@@ -191,11 +215,11 @@ input,select,textarea{background:#0d1728;border-color:#30415d}
   <p class="notice">Данные хранятся локально в браузере на этом устройстве. Экспортируй резервную копию перед очисткой браузера или переносом на другой телефон.</p>
  </div>
 </section>
-<div class="footer">«СВОБОДЕН» · личный трекер отказа от курения · версия 3.5 · SOS 2.0</div>
+<div class="footer">«СВОБОДЕН» · личный трекер отказа от курения · версия 3.5 · SOS 2.0 · Копилка</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const defaults={cigs:13,packPrice:237,packSize:20,aidCost:2000,quitDate:'2026-12-11T20:00',goalName:'',goalCost:0,goalSaved:0,reason:'',expenses:[],cravings:[],nrtLogs:[],sosSessions:[],currency:'₽',reminderEnabled:false,reminderTime:'20:00'};
+const defaults={cigs:13,packPrice:237,packSize:20,aidCost:2000,quitDate:'2026-12-11T20:00',goalName:'',goalCost:0,goalSaved:0,reason:'',expenses:[],cravings:[],nrtLogs:[],sosSessions:[],savingsGoals:[],savingsTransactions:[],savingsMigrationV1:false,schemaVersion:2,currency:'₽',reminderEnabled:false,reminderTime:'20:00'};
 let data;
 try {
  const old=JSON.parse(localStorage.getItem('svoboden-v2')||'{}');
@@ -206,6 +230,16 @@ try {
  data.cravings=Array.isArray(data.cravings)?data.cravings.filter(x=>x&&typeof x==='object'):[];
  data.nrtLogs=Array.isArray(data.nrtLogs)?data.nrtLogs.filter(x=>x&&typeof x==='object'):[];
  data.sosSessions=Array.isArray(data.sosSessions)?data.sosSessions.filter(x=>x&&typeof x==='object') : [];
+ data.savingsGoals=Array.isArray(data.savingsGoals)?data.savingsGoals.filter(x=>x&&typeof x==='object'):[];
+ data.savingsTransactions=Array.isArray(data.savingsTransactions)?data.savingsTransactions.filter(x=>x&&typeof x==='object'&&Number.isFinite(+x.amount)&&+x.amount>0&&['deposit','withdraw'].includes(x.type)):[];
+ // Однократный перенос прежней личной цели. Сумма «уже отложено» сохраняется как стартовый остаток.
+ if(!data.savingsMigrationV1){
+  if((data.goalName||Number(data.goalCost)>0)&&!data.savingsGoals.some(g=>g.id==='legacy-goal')){
+   data.savingsGoals.push({id:'legacy-goal',name:String(data.goalName||'Моя первая цель'),cost:Math.max(0,Number(data.goalCost)||0),initialSaved:Math.max(0,Number(data.goalSaved)||0),targetDate:'',createdAt:new Date().toISOString(),archived:false});
+  }
+  data.savingsMigrationV1=true;
+ }
+ data.schemaVersion=2;
  // В 3.0 при наличии записей журнала aidCost не участвовал в расчёте.
  // Для старых данных с журналом обнуляем базовую сумму, чтобы не задвоить расходы.
  if(data.expenses.length && !source.aidCostBaseMigrated){data.aidCost=0;}
@@ -298,8 +332,100 @@ const awards=[
  ['🌱','Первый шаг','20 минут без сигарет',x=>x.seconds>=1200],['🌤️','Первые сутки','24 часа без сигарет',x=>x.seconds>=86400],['🛡️','Три дня','72 часа без сигарет',x=>x.seconds>=259200],['⭐','Неделя свободы','7 дней без сигарет',x=>x.seconds>=604800],['💪','Две недели','14 дней без сигарет',x=>x.seconds>=1209600],['🏆','Первый месяц','30 дней без сигарет',x=>x.seconds>=2592000],['🌳','Полгода','6 месяцев без сигарет',x=>x.seconds>=15552000],['👑','Год свободы','365 дней без сигарет',x=>x.seconds>=31536000],['💰','Первая тысяча','Сэкономлено 1 000 ₽',x=>x.saved>=1000],['💎','Пять тысяч','Сэкономлено 5 000 ₽',x=>x.saved>=5000],['📝','Наблюдатель','Записано 5 эпизодов тяги',x=>(data.cravings||[]).length>=5],['🧭','Нашёл закономерность','Записано 15 эпизодов тяги',x=>(data.cravings||[]).length>=15],['🤝','Забота о себе','Зафиксировано первое применение НЗТ',x=>(data.nrtLogs||[]).length>=1]
 ];
 function renderAwards(x){const earned=awards.filter(a=>a[3](x)).length;const html=awards.map(a=>`<div class="achievement ${a[3](x)?'':'locked'}"><div style="font-size:22px">${a[0]}</div><b>${a[1]}</b><span>${a[2]} · ${a[3](x)?'Получено':'Ещё впереди'}</span></div>`).join('');$('achievementCount').textContent=earned+' / '+awards.length+' открыто';$('achievementPreview').innerHTML=awards.filter(a=>a[3](x)).slice(-4).map(a=>`<div class="achievement"><div style="font-size:20px">${a[0]}</div><b>${a[1]}</b><span>Получено</span></div>`).join('')||'<div class="small">Первая награда уже близко. Продолжай.</div>';$('achievementSummary').textContent=earned+' / '+awards.length;$('achievementBar').style.width=(earned/awards.length*100)+'%';$('achievementGrid').innerHTML=html;}
-function renderFinance(x){$('grossSaved').textContent=rub(x.saved);$('totalAid').textContent=rub(x.cost);$('netAnalytic').textContent=(x.net>=0?'+':'−')+rub(Math.abs(x.net));$('monthProjection').textContent=rub(x.perDay*30);const vals=[7,14,30,60,90].map(n=>({n,v:x.net+x.perDay*n}));const max=Math.max(1,...vals.map(v=>Math.abs(v.v)));$('financeBars').innerHTML=vals.map(v=>`<div class="statbar"><span>${v.n} дней</span><div class="track"><i style="width:${Math.max(2,Math.abs(v.v)/max*100)}%"></i></div><b>${(v.v>=0?'+':'−')+rub(Math.abs(v.v))}</b></div>`).join('');$('financeInsight').textContent=x.net<0?'Пока расходы на средства отказа выше накопленной экономии на сигаретах. Это ожидаемо на раннем этапе; динамика будет меняться со временем.':'Чистая экономия уже положительная. Продолжай фиксировать покупки НЗТ, чтобы расчёт оставался точным.';}
+function parseExpenseDate(value){
+ if(!value)return null;
+ if(/^\d{4}-\d{2}-\d{2}/.test(String(value))){const d=new Date(value);return Number.isNaN(d.getTime())?null:d;}
+ const m=String(value).trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+ if(m){const d=new Date(+m[3],+m[2]-1,+m[1],12);return Number.isNaN(d.getTime())?null:d;}
+ const d=new Date(value);return Number.isNaN(d.getTime())?null:d;
+}
+function financeHistory(x){
+ const q=new Date(data.quitDate),now=new Date(); if(!Number.isFinite(q.getTime())||q>now)return [];
+ const perMs=x.perDay/86400000, rows=[];
+ const first=new Date(q.getFullYear(),q.getMonth(),q.getDate());
+ const last=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const expenseRows=(data.expenses||[]).map(e=>({date:parseExpenseDate(e.date),amount:Math.max(0,Number(e.amount)||0)})).filter(e=>e.date);
+ const startCosts=Math.max(0,Number(data.aidCost)||0);
+ for(let day=new Date(first);day<=last;day.setDate(day.getDate()+1)){
+  const dayStart=new Date(day.getFullYear(),day.getMonth(),day.getDate());
+  const dayEnd=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);
+  const from=Math.max(q.getTime(),dayStart.getTime()),to=Math.min(now.getTime(),dayEnd.getTime());
+  if(to<from)continue;
+  const gross=Math.max(0,(to-q.getTime())*perMs);
+  const spent=startCosts+expenseRows.filter(e=>e.date.getTime()<dayEnd.getTime()).reduce((a,e)=>a+e.amount,0);
+  rows.push({date:new Date(dayStart),gross,cost:spent,net:gross-spent});
+ }
+ return rows;
+}
+function renderFinance(x){
+ $('grossSaved').textContent=rub(x.saved);$('totalAid').textContent=rub(x.cost);$('netAnalytic').textContent=(x.net>=0?'+':'−')+rub(Math.abs(x.net));$('monthProjection').textContent=rub(x.perDay*30);
+ const vals=[7,14,30,60,90].map(n=>({n,v:x.net+x.perDay*n}));
+ const max=Math.max(1,...vals.map(v=>Math.abs(v.v)));
+ $('financeBars').innerHTML=vals.map(v=>`<div class="statbar"><span>${v.n} дней</span><div class="track"><i style="width:${Math.max(1,Math.abs(v.v)/max*100)}%;margin-left:${v.v<0?Math.max(0,100-Math.abs(v.v)/max*100):0}%;background:${v.v<0?'#ff8f9b':'linear-gradient(90deg,#63e6be,#8eb8ff)'}"></i></div><b style="color:${v.v<0?'var(--red)':'var(--green)'}">${(v.v>=0?'+':'−')+rub(Math.abs(v.v))}</b></div>`).join('');
+ const rows=financeHistory(x);
+ if(!rows.length){$('financeChart').innerHTML='<div class="small">История появится после начала периода отказа.</div>';$('financeChartNote').textContent='';}
+ else {
+  const W=640,H=230,L=48,R=12,T=14,B=30,valsAll=rows.flatMap(r=>[r.gross,r.cost,r.net,0]);
+  let min=Math.min(...valsAll),maxY=Math.max(...valsAll);if(min===maxY){min-=1;maxY+=1;}const pad=(maxY-min)*.12;min-=pad;maxY+=pad;
+  const X=i=>L+(rows.length===1?0:i*(W-L-R)/(rows.length-1));
+  const Y=v=>T+(maxY-v)*(H-T-B)/(maxY-min);
+  const path=k=>rows.map((r,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(r[k]).toFixed(1)).join(' ');
+  const zero=Y(0),grid=[0,.25,.5,.75,1].map(f=>{const v=maxY-f*(maxY-min),yy=Y(v);return `<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="${Math.abs(v)<(maxY-min)*.015?'chart-zero':'chart-grid'}"/><text x="${L-7}" y="${yy+3}" text-anchor="end" class="chart-label">${Math.round(v).toLocaleString('ru-RU')}</text>`;}).join('');
+  const labelAt=[0,Math.floor((rows.length-1)/2),rows.length-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${X(i)}" y="${H-8}" text-anchor="${i===0?'start':i===rows.length-1?'end':'middle'}" class="chart-label">${rows[i].date.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})}</text>`).join('');
+  const last=rows[rows.length-1];
+  $('financeChart').innerHTML=`<div class="chart-wrap"><svg class="finance-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Фактический график: валовая экономия ${rub(last.gross)}, расходы ${rub(last.cost)}, чистый результат ${(last.net<0?'минус ':'')+rub(Math.abs(last.net))}">${grid}<path d="${path('gross')}" class="chart-line" stroke="#63e6be"/><path d="${path('cost')}" class="chart-line" stroke="#ff8f9b"/><path d="${path('net')}" class="chart-line" stroke="#8eb8ff"/>${labelAt}<circle cx="${X(rows.length-1)}" cy="${Y(last.net)}" r="3.5" fill="#8eb8ff"/></svg></div>`;
+  $('financeChartNote').textContent=`На последнюю дату: экономия ${rub(last.gross)}, расходы ${rub(last.cost)}, чистый результат ${(last.net<0?'−':' +')+rub(Math.abs(last.net))}. Расходы до даты отказа включены в стартовый уровень.`;
+ }
+ $('financeInsight').textContent=x.net<0?'Фактические расходы на отказ пока выше валовой экономии на сигаретах. На графике чистый результат находится ниже нуля.':'Чистый финансовый результат уже положительный. Исторический график показывает накопленный результат, прогноз — отдельно.';
+}
 function renderCravingInsights(){const a=data.cravings||[];if(!a.length){$('cravingInsights').textContent='Добавь несколько записей — появятся закономерности.';return;}const countBy=k=>{const m={};a.forEach(z=>{const v=z[k]||'Не указано';m[v]=(m[v]||0)+1;});return Object.entries(m).sort((x,y)=>y[1]-x[1]);};const triggers=countBy('trigger'),moods=countBy('mood'),places=countBy('place');const rows=(title,arr)=>`<b>${title}</b>${arr.slice(0,3).map(([k,v])=>`<div class="statbar"><span>${esc(k)}</span><div class="track"><i style="width:${v/a.length*100}%"></i></div><b>${v} раз</b></div>`).join('')}`;$('cravingInsights').innerHTML=`<div class="small">Всего записей: ${a.length}. Это личная статистика, не медицинская диагностика.</div><div class="insight">${rows('Частые триггеры',triggers)}</div><div class="insight">${rows('Настроение',moods)}</div><div class="insight">${rows('Место / ситуация',places)}</div>`;}
+function savingsGoalBalance(goalId){
+ const goal=data.savingsGoals.find(g=>g.id===goalId);
+ if(!goal)return 0;
+ return Math.max(0,Number(goal.initialSaved)||0)+(data.savingsTransactions||[]).reduce((sum,t)=>sum+(t.goalId===goalId?(t.type==='deposit'?1:-1)*Number(t.amount||0):0),0);
+}
+function savingsReserveBalance(){
+ const initial=data.savingsGoals.reduce((sum,g)=>sum+(Number(g.initialSaved)||0),0);
+ return initial+(data.savingsTransactions||[]).reduce((sum,t)=>sum+(t.type==='deposit'?1:-1)*Number(t.amount||0),0);
+}
+function renderSavings(){
+ const goals=data.savingsGoals||[],tx=data.savingsTransactions||[];
+ const deposited=tx.filter(t=>t.type==='deposit').reduce((a,t)=>a+Number(t.amount||0),0);
+ const withdrawn=tx.filter(t=>t.type==='withdraw').reduce((a,t)=>a+Number(t.amount||0),0);
+ $('savingsBalance').textContent=rub(Math.max(0,savingsReserveBalance()));
+ $('savingsDeposited').textContent=rub(deposited+goals.reduce((a,g)=>a+(Number(g.initialSaved)||0),0));
+ $('savingsWithdrawn').textContent=rub(withdrawn);
+ $('savingsGoalCount').textContent=goals.filter(g=>!g.archived).length;
+ $('savingsGoalsCaption').textContent=goals.length+' целей';
+ const select=$('savingsGoalSelect'),selected=select.value;
+ select.innerHTML='<option value="">Общий резерв</option>'+goals.filter(g=>!g.archived).map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
+ if([...select.options].some(o=>o.value===selected))select.value=selected;
+ $('savingsGoalsList').innerHTML=goals.length?[...goals].reverse().map(g=>{
+  const saved=savingsGoalBalance(g.id),cost=Math.max(0,Number(g.cost)||0),pct=cost?Math.min(100,saved/cost*100):0,left=Math.max(0,cost-saved);
+  return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row"><strong>${esc(g.name)}</strong><b>${rub(saved)}</b></div><div class="progress"><i style="width:${pct}%"></i></div><div class="row small"><span>${cost?Math.floor(pct)+'% · цель '+rub(cost):'Без заданной суммы'}</span><span style="text-align:right">${cost?'Осталось '+rub(left):''}</span></div>${g.targetDate?`<div class="small">Желаемый срок: ${esc(g.targetDate)}</div>`:''}<div class="row" style="margin-top:8px"><button class="btn secondary" onclick="selectSavingsGoal('${esc(g.id)}')">Операция</button><button class="btn secondary" onclick="toggleSavingsGoal('${esc(g.id)}')">${g.archived?'Вернуть':'В архив'}</button><button class="btn danger" onclick="deleteSavingsGoal('${esc(g.id)}')">Удалить</button></div></div>`;
+ }).join(''):'Пока целей нет. Создай первую — например, покупку, на которую хочешь накопить.';
+ $('savingsTransactionsList').innerHTML=tx.length?[...tx].reverse().slice(0,50).map(t=>`<div class="log"><span><b>${t.type==='deposit'?'Пополнение':'Снятие'}</b> · ${esc(t.goalName||'Общий резерв')}<br><span class="small">${new Date(t.date).toLocaleString('ru-RU')}${t.note?' · '+esc(t.note):''}</span></span><b class="${t.type==='deposit'?'positive':''}">${t.type==='deposit'?'+':'−'}${rub(t.amount)}</b></div>`).join(''):'Операций пока нет.';
+}
+window.selectSavingsGoal=id=>{$('savingsGoalSelect').value=id;document.querySelector('[data-tab="savings"]').click();$('savingsAmount').focus();};
+window.toggleSavingsGoal=id=>{const g=data.savingsGoals.find(x=>x.id===id);if(!g)return;g.archived=!g.archived;persist();renderSavings();};
+window.deleteSavingsGoal=id=>{const g=data.savingsGoals.find(x=>x.id===id);if(!g)return;if((data.savingsTransactions||[]).some(t=>t.goalId===id)||(Number(g.initialSaved)||0)>0){alert('У этой цели есть финансовая история или стартовый остаток. Архивируй её, чтобы сохранить учёт операций.');return;}if(confirm('Удалить цель «'+g.name+'»?')){data.savingsGoals=data.savingsGoals.filter(x=>x.id!==id);persist();renderSavings();}};
+$('addSavingsGoal').onclick=()=>{
+ const name=$('newSavingsGoalName').value.trim(),cost=Number($('newSavingsGoalCost').value),targetDate=$('newSavingsGoalDate').value;
+ if(!name){alert('Введи название цели.');return;}if(!Number.isFinite(cost)||cost<0){alert('Проверь стоимость цели.');return;}
+ data.savingsGoals.push({id:'goal-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,cost,initialSaved:0,targetDate,createdAt:new Date().toISOString(),archived:false});
+ $('newSavingsGoalName').value='';$('newSavingsGoalCost').value='';$('newSavingsGoalDate').value='';persist();renderSavings();
+};
+$('saveSavingsTransaction').onclick=()=>{
+ const type=$('savingsOperation').value,amount=Number($('savingsAmount').value),goalId=$('savingsGoalSelect').value||null,note=$('savingsNote').value.trim();
+ if(!Number.isFinite(amount)||amount<=0){alert('Укажи сумму больше нуля.');return;}
+ const goal=goalId?data.savingsGoals.find(g=>g.id===goalId):null;
+ if(goalId&&!goal){alert('Выбранная цель не найдена.');return;}
+ const available=goal?savingsGoalBalance(goalId):Math.max(0,savingsReserveBalance()-data.savingsGoals.reduce((a,g)=>a+savingsGoalBalance(g.id),0));
+ if(type==='withdraw'&&amount>available+0.0001){alert('Недостаточно средств в выбранном резерве. Доступно: '+rub(available));return;}
+ data.savingsTransactions.push({id:'txn-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),type,amount,goalId,goalName:goal?goal.name:'Общий резерв',note,date:new Date().toISOString()});
+ $('savingsAmount').value='';$('savingsNote').value='';persist();renderSavings();
+};
+
 function render(){
  const x=metrics(),d=Math.floor(x.seconds/86400),h=Math.floor(x.seconds%86400/3600),m=Math.floor(x.seconds%3600/60),s=x.seconds%60;
  $('timer').textContent=`${d}д ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
@@ -314,11 +440,29 @@ function render(){
  $('purchaseIdeas').textContent=gc&&x.perDay>0?`При текущей экономии цель ${esc(data.goalName||'')} соответствует примерно ${Math.ceil(gc/x.perDay)} дням отказа от сигарет (без учёта расходов на средства отказа).`:'Можно поставить любую личную цель — от небольшого подарка себе до поездки.';
  $('expenseList').innerHTML=data.expenses.length?data.expenses.map((z,i)=>`<div class="log"><span>${esc(z.type)} · ${esc(z.date)}</span><b>${rub(+z.amount)}</b><button class="btn danger" style="padding:4px 8px" onclick="removeExpense(${i})">×</button></div>`).join(''):'<span class="small">Отдельных покупок пока нет. В расчёте используется стартовая оценка расходов.</span>';
  $('cravingCount').textContent=data.cravings.length+' записей';$('cravingList').innerHTML=data.cravings.length?[...data.cravings].reverse().map(z=>`<div class="log"><span><b>${esc(z.level)} тяга</b><br>${esc(z.trigger)} · ${esc(z.mood||'')} · ${esc(z.place||'')}<br><span class="small">${esc(z.help||'Что помогло не указано')} · ${esc(z.note||'')} · ${esc(z.date)}</span></span></div>`).join(''):'Пока записей нет. Добавь первую, когда заметишь тягу.';
- renderHealth(x.seconds);renderCalendar();renderNrt();renderAwards(x);renderFinance(x);renderCravingInsights();renderSosHistory();
+ renderHealth(x.seconds);renderCalendar();renderNrt();renderAwards(x);renderFinance(x);renderCravingInsights();renderSosHistory();renderSavings();
 }
 function renderHealth(sec){$('healthTimeline').innerHTML=health.map(z=>`<div class="health-item"><b>${z[0]} ${sec>=z[2]?'✓':''}</b><span>${z[1]}</span><div class="chip">${sec>=z[2]?'Ориентировочный срок достигнут':'Этап впереди'}</div></div>`).join('');}
 function renderNrt(){const a=data.nrtLogs||[];$('nrtCountLabel').textContent=a.length+' записей';$('nrtList').innerHTML=a.length?[...a].reverse().map(z=>`<div class="log"><span><b>${esc(z.type)}</b> · ${esc(z.count)} шт.<br><span class="small">${esc(z.strength||'Вариант не указан')} · ${esc(z.date)}</span></span></div>`).join(''):'Пока записей нет.';}
-function renderCalendar(){const q=new Date(data.quitDate),now=new Date(),y=now.getFullYear(),mo=now.getMonth(),first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate(),qDay=new Date(q.getFullYear(),q.getMonth(),q.getDate());$('monthTitle').textContent=now.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});let out=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(t=>`<div class="day head">${t}</div>`).join('');const offset=(first+6)%7;for(let i=0;i<offset;i++)out+='<div class="day head"></div>';for(let n=1;n<=days;n++){const dt=new Date(y,mo,n),isFuture=dt>new Date(now.getFullYear(),now.getMonth(),now.getDate()),isToday=dt.toDateString()===now.toDateString(),isQuitDay=dt.toDateString()===qDay.toDateString();let cls=isFuture?'future':(dt<qDay?'beforeQuit':(dt<=now?'past':''));if(isToday)cls+=' today';if(isQuitDay&&dt<=now)cls+=' quitStart';out+=`<div class="day ${cls}" title="${dt<qDay?'До даты отказа':(dt<=now?'Период без сигарет':'Будущая дата')}">${n}</div>`;}$('calendar').innerHTML=out;}
+function renderCalendar(){
+ const q=new Date(data.quitDate),now=new Date(),y=now.getFullYear(),mo=now.getMonth(),first=new Date(y,mo,1).getDay(),days=new Date(y,mo+1,0).getDate();
+ const qDay=new Date(q.getFullYear(),q.getMonth(),q.getDate());
+ $('monthTitle').textContent=now.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ let out=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(t=>`<div class="day head">${t}</div>`).join('');
+ const offset=(first+6)%7;for(let i=0;i<offset;i++)out+='<div class="day head"></div>';
+ for(let n=1;n<=days;n++){
+  const dt=new Date(y,mo,n),dayStart=dt.getTime(),dayEnd=new Date(y,mo,n+1).getTime();
+  const isFuture=dayStart>new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  const isToday=dt.toDateString()===now.toDateString(),isQuitDay=dt.toDateString()===qDay.toDateString();
+  let cls=isFuture?'future':(dayEnd<=q.getTime()?'beforeQuit':'past');
+  let title=isFuture?'Будущая дата':(dayEnd<=q.getTime()?'До отказа':'День без сигарет');
+  let style='';
+  if(isQuitDay&&q<=now){const fraction=Math.max(0,Math.min(100,(q.getTime()-dayStart)/86400000*100));cls+=' quitStart';style=`--quit-before:${fraction.toFixed(1)}%`;title=`Начало отказа в ${q.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}; до этого времени — период до отказа`;}
+  if(isToday)cls+=' today';
+  out+=`<div class="day ${cls}" style="${style}" title="${title}">${n}</div>`;
+ }
+ $('calendar').innerHTML=out;
+}
 window.removeExpense=i=>{data.expenses.splice(i,1);persist();render();};
 function fillInputs(){['cigs','packPrice','packSize','aidCost','goalName','goalCost','goalSaved','reason','quitDate','currency','reminderTime'].forEach(k=>{if($(k))$(k).value=data[k]??defaults[k];});if($('reminderEnabled'))$('reminderEnabled').checked=!!data.reminderEnabled;}
 function readInputs(){['cigs','packPrice','packSize','aidCost','goalCost','goalSaved'].forEach(k=>data[k]=Math.max(0,Number($(k).value)||0));['goalName','reason','currency'].forEach(k=>data[k]=$(k).value);if(validQuitDate($('quitDate').value))data.quitDate=$('quitDate').value;persist();render();}
@@ -343,9 +487,9 @@ $('enableNotifications').onclick=async()=>{if(!('Notification' in window)){$('no
 function scheduleReminderCheck(){if(!data.reminderEnabled||!('Notification' in window)||Notification.permission!=='granted')return;const now=new Date(),parts=(data.reminderTime||'20:00').split(':').map(Number),hh=parts[0],mm=parts[1],day=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-'),key='svoboden-reminder-day';if(!Number.isInteger(hh)||!Number.isInteger(mm))return;const due=now.getHours()*60+now.getMinutes()>=hh*60+mm;if(due&&localStorage.getItem(key)!==day){try{new Notification('СВОБОДЕН · ты справляешься',{body:'Проверь свой прогресс и отметь, как прошёл день.',icon:'./icon-192.png'});localStorage.setItem(key,day);}catch(e){console.warn('Notification:',e);}}}
 setInterval(scheduleReminderCheck,30000);scheduleReminderCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleReminderCheck();});window.addEventListener('focus',scheduleReminderCheck);
 $('export').onclick=()=>{readInputs();let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='svoboden-backup.json';a.click();URL.revokeObjectURL(u);};
-$('import').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('bad format');const candidate={...defaults,...parsed};if(!validQuitDate(candidate.quitDate))throw new Error('bad date');for(const k of ['expenses','cravings','nrtLogs','sosSessions'])if(!Array.isArray(candidate[k]))candidate[k]=[];candidate.expenses=candidate.expenses.filter(x=>x&&typeof x==='object'&&Number.isFinite(+x.amount)&&+x.amount>=0);candidate.cravings=candidate.cravings.filter(x=>x&&typeof x==='object');candidate.nrtLogs=candidate.nrtLogs.filter(x=>x&&typeof x==='object');data=candidate;persist();fillInputs();render();alert('Резервная копия восстановлена.');}catch{alert('Файл не прошёл проверку. Проверь формат, дату и целостность резервной копии. Текущие данные не изменены.');}finally{$('fileInput').value='';}};r.readAsText(f);};
+$('import').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const parsed=JSON.parse(r.result);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('bad format');const candidate={...defaults,...parsed};if(!validQuitDate(candidate.quitDate))throw new Error('bad date');for(const k of ['expenses','cravings','nrtLogs','sosSessions','savingsGoals','savingsTransactions'])if(!Array.isArray(candidate[k]))candidate[k]=[];candidate.expenses=candidate.expenses.filter(x=>x&&typeof x==='object'&&Number.isFinite(+x.amount)&&+x.amount>=0);candidate.cravings=candidate.cravings.filter(x=>x&&typeof x==='object');candidate.nrtLogs=candidate.nrtLogs.filter(x=>x&&typeof x==='object');candidate.savingsGoals=candidate.savingsGoals.filter(x=>x&&typeof x==='object'&&typeof x.name==='string'&&Number.isFinite(+x.cost)&&+x.cost>=0);candidate.savingsTransactions=candidate.savingsTransactions.filter(x=>x&&typeof x==='object'&&['deposit','withdraw'].includes(x.type)&&Number.isFinite(+x.amount)&&+x.amount>0);if(!candidate.savingsMigrationV1){if((candidate.goalName||Number(candidate.goalCost)>0)&&!candidate.savingsGoals.some(g=>g.id==='legacy-goal'))candidate.savingsGoals.push({id:'legacy-goal',name:String(candidate.goalName||'Моя первая цель'),cost:Math.max(0,Number(candidate.goalCost)||0),initialSaved:Math.max(0,Number(candidate.goalSaved)||0),targetDate:'',createdAt:new Date().toISOString(),archived:false});candidate.savingsMigrationV1=true;}candidate.schemaVersion=2;data=candidate;persist();fillInputs();render();alert('Резервная копия восстановлена.');}catch{alert('Файл не прошёл проверку. Проверь формат, дату и целостность резервной копии. Текущие данные не изменены.');}finally{$('fileInput').value='';}};r.readAsText(f);};
 $('reset').onclick=()=>{if(confirm('Удалить все данные приложения? Сначала экспортируй резервную копию, если хочешь сохранить её.')){data={...defaults};persist();fillInputs();render();}};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['home','health','money','diary','nrt','achievements','sos','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['home','health','money','savings','diary','nrt','achievements','sos','settings'].forEach(t=>$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));});
 fillInputs();$('quote').textContent=quotes[Math.floor(Math.random()*quotes.length)];render();setInterval(render,1000);
 
 if ('serviceWorker' in navigator) {
